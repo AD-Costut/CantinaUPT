@@ -1,7 +1,7 @@
 import React from "react";
 import "../App.css";
 import "./headerMenuStyles.css";
-import uptHeaderLogo from "../designFiles/Upt_little.png";
+import uptHeaderLogo from "../designFIles/Upt_little.png";
 
 export const WelcomeNavBar = ({ setShowContent, showContent }) => {
   return (

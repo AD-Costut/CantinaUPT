@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+# CantinaUPT
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+CantinaUPT is a web app for the canteen of Politehnica University of Timișoara. Students see the menu with prices and portions left, then reserve their food online. The canteen staff manage the menu from the same website.
 
-## Available Scripts
+![Reserving from the daily menu](docs/images/menu.png)
 
-In the project directory, you can run:
+This repository contains both parts of the project: the React website in the main folder and the C# API in `backend/`.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Two menus:** a daily menu and a standard menu, with a picture, description, price and stock for each dish.
+- **Online reservations:** choose the dishes and press **Rezervă!**. The stock goes down and a confirmation email lists the order and the total price.
+- **Two prices:** UPT accounts get the lower price. Other visitors see a price that is 20% higher and can't reserve.
+- **Menu management:** admins add, edit and delete dishes, and change their pictures.
+- **Schedule and contact:** opening hours, address and map.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Who can do what
 
-### `npm test`
+| | UPT account | Other account | Admin |
+|---|---|---|---|
+| See both menus | Yes | Yes | Yes |
+| Price | UPT price | UPT price + 20% | Sees both |
+| Reserve food | Yes | No | No |
+| Manage the menu | No | No | Yes |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+A UPT account is one with an `upt.ro` email address, including subdomains such as `student.upt.ro`.
 
-### `npm run build`
+## Screenshots
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Login | Welcome page |
+|---|---|
+| ![Login](docs/images/login.png) | ![Welcome page](docs/images/welcome.png) |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Daily menu | Standard menu |
+|---|---|
+| ![Daily menu](docs/images/menu.png) | ![Standard menu](docs/images/standard-menu.png) |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Admin menu | Adding a dish |
+|---|---|
+| ![Admin menu](docs/images/admin.png) | ![Adding a dish](docs/images/add-dish.png) |
 
-### `npm run eject`
+| Visitor without a UPT account | Schedule |
+|---|---|
+| ![Visitor without a UPT account](docs/images/visitor.png) | ![Schedule](docs/images/schedule.png) |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Contact |
+|---|
+| ![Contact](docs/images/contact.png) |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The dishes and prices are sample data. The food photos are free to use, from rawpixel, Flickr and Unsplash.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## How a reservation works
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. The website sends the IDs of the chosen dishes, together with the user's token.
+2. The API lowers the stock of each dish by one portion.
+3. It adds up the total, using the UPT price for `upt.ro` email addresses.
+4. It emails the user the order, the total price and the pickup time.
 
-## Learn More
+## Built with
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Part | Technologies |
+|---|---|
+| Website | React 18, React Router, Bootstrap |
+| API | C#, ASP.NET Core 6, Entity Framework Core |
+| Database | SQL Server |
+| Accounts | JWT, PBKDF2 password hashing |
+| Hosting | Firebase Hosting, deployed with GitHub Actions |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Run it locally
 
-### Code Splitting
+You need Node.js, the .NET 6 SDK and SQL Server.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+git clone https://github.com/AD-Costut/CantinaUPT.git
+cd CantinaUPT
+```
 
-### Analyzing the Bundle Size
+### 1. Create the database
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Create an empty database, run [`backend/SqlQueries/CreateLoginTable.sql`](backend/SqlQueries/CreateLoginTable.sql), then create the two menu tables:
 
-### Making a Progressive Web App
+```sql
+CREATE TABLE DailyMenu (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(255) NOT NULL,
+    Description NVARCHAR(MAX) NOT NULL,
+    PriceForUPT FLOAT NOT NULL,
+    PriceOutsidersUPT FLOAT NOT NULL,
+    Picture VARBINARY(MAX) NULL,
+    Portions INT NOT NULL
+);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+CREATE TABLE StandardMenu (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(255) NOT NULL,
+    Description NVARCHAR(MAX) NOT NULL,
+    PriceForUPT FLOAT NOT NULL,
+    PriceOutsidersUPT FLOAT NOT NULL,
+    Picture VARBINARY(MAX) NULL,
+    Portions INT NOT NULL
+);
+```
 
-### Advanced Configuration
+### 2. Add your settings
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Create `backend/SSD_POLI_API/appsettings.Local.json`. Git ignores this file, so your passwords stay private.
 
-### Deployment
+```json
+{
+  "Jwt": { "SecretKey": "a long random text, at least 32 characters" },
+  "ConnectionStrings": { "DefaultConnection": "your SQL Server connection string" },
+  "Smtp": {
+    "Server": "smtp.gmail.com",
+    "Port": "587",
+    "Username": "your email address",
+    "Password": "your app password",
+    "From": "your email address"
+  }
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 3. Start the API
 
-### `npm run build` fails to minify
+```bash
+cd backend/SSD_POLI_API
+dotnet dev-certs https --trust
+dotnet run --project SSD_POLI_API.csproj --launch-profile SSD_POLI_API
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The API runs at `https://localhost:7239`. To make a user an admin, set `isAdmin` to `1` for that user in the `LoginUser` table.
+
+### 4. Start the website
+
+In a second terminal, from the `CantinaUPT` folder:
+
+```bash
+npm install
+npm start
+```
+
+The website opens at `http://localhost:3000`.
+
+## API
+
+| Method | Route | Purpose |
+|---|---|---|
+| `POST` | `/api/Login` | Create an account |
+| `GET` | `/api/Login` | Sign in and get a token, valid for 1 hour |
+| `GET` | `/api/CheckUserIfAdmin` | Check whether the user is an admin |
+| `GET` | `/api/DailyMenu` | Get the daily menu |
+| `POST` | `/api/DailyMenu` | Add a dish |
+| `PUT` | `/api/DailyMenu/CardMenu/{id}` | Edit a dish |
+| `PUT` | `/api/DailyMenu/Picture/{id}` | Change a dish's picture |
+| `DELETE` | `/api/DailyMenu/delete` | Delete the selected dishes |
+| `POST` | `/Daily` | Reserve from the daily menu |
+| `POST` | `/Standard` | Reserve from the standard menu |
+
+The standard menu has the same routes under `/api/StandardMenu`. Swagger documentation is at `https://localhost:7239/swagger`.
+
+## Project structure
+
+```text
+src/                                React website
+├── logIn/, register/               Login and register pages
+├── welcome/                        Home page and navigation
+├── designFIles/                    Logo and photos
+└── menuBar/
+    ├── orar.js                     Schedule
+    ├── contact.js                  Contact and map
+    └── meniu/                      Menus, dish cards, admin windows and API calls
+
+backend/                            C# API
+├── SqlQueries/                     Script for the users table
+└── SSD_POLI_API/
+    ├── Program.cs                  Setup and settings
+    ├── ApplicationDbContext.cs     Database tables
+    ├── *Model.cs                   User and dish models
+    └── Controllers/
+        ├── LoginController.cs      Accounts and tokens
+        ├── DailyMenuController.cs  Daily menu
+        ├── StandardMenuController.cs  Standard menu
+        └── OrderFoodMachine.cs     Reservations and emails
+```

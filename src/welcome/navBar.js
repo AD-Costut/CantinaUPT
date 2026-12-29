@@ -1,5 +1,5 @@
 import "../App.css";
-import uptHeaderLogo from "../designFiles/Upt_little.png";
+import uptHeaderLogo from "../designFIles/Upt_little.png";
 export const NavBar = () => {
   return (
     <div className="header-style">

@@ -5,7 +5,7 @@ import { WelcomeNavBar } from "../welcome/Welcome";
 import { Contact } from "../menuBar/contact";
 import { Orar } from "../menuBar/orar";
 import { Meniu } from "../menuBar/meniu/meniu";
-import uptCantinaPhoto from "../designFiles/pozaCantinaUPT.jpg";
+import uptCantinaPhoto from "../designFIles/pozaCantinaUPT.jpg";
 
 export const WelcomeBody = () => {
   const [showContent, setShowContent] = useState("welcome");
