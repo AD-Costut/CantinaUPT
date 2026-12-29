@@ -13,10 +13,12 @@ import { WelcomeBody } from "./welcome/welcomeBody";
 import { Contact } from "./menuBar/contact";
 import { Meniu } from "./menuBar/meniu/meniu";
 import { RegisterIndex } from "./register/registerIndex";
+import { DemoBanner } from "./demo/DemoBanner";
 function App() {
   return (
     <div className="header-welcome-padding">
       <Router>
+        <DemoBanner />
         <Routes>
           <Route path="/" element={<Navigate to="/login" />} />
           <Route exact path="/login" element={<LogInIndex />} />
