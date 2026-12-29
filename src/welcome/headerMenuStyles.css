@@ -132,3 +132,32 @@ header h2 {
     font-size: 15px;
   }
 }
+
+.logout-dialog {
+  max-width: calc(100vw - 32px);
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.logout-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.logout-dialog p {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logout-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logout-buttons button {
+  min-width: 90px;
+}
