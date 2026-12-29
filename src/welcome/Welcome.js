@@ -1,9 +1,18 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "../App.css";
 import "./headerMenuStyles.css";
 import uptHeaderLogo from "../designFIles/Upt_little.png";
 
 export const WelcomeNavBar = ({ setShowContent, showContent }) => {
+  const navigate = useNavigate();
+  const isLoggedIn = Boolean(localStorage.getItem("accessToken"));
+
+  const handleLogOut = () => {
+    localStorage.removeItem("accessToken");
+    navigate("/login");
+  };
+
   return (
     <div className="header-style">
       <header id="header-welcome">
@@ -44,6 +53,13 @@ export const WelcomeNavBar = ({ setShowContent, showContent }) => {
               <p>CONTACT</p>
             </a>
           </div>
+          {isLoggedIn && (
+            <div style={{ paddingRight: "3rem" }}>
+              <a className="tab-unselected" onClick={handleLogOut}>
+                <p>DECONECTARE</p>
+              </a>
+            </div>
+          )}
         </nav>
       </header>
     </div>
