@@ -27,25 +27,46 @@ A UPT account is one with an `upt.ro` email address, including subdomains such a
 
 ## Screenshots
 
-| Login | Welcome page |
-|---|---|
-| ![Login](docs/images/login.png) | ![Welcome page](docs/images/welcome.png) |
-
-| Daily menu | Standard menu |
-|---|---|
-| ![Daily menu](docs/images/menu.png) | ![Standard menu](docs/images/standard-menu.png) |
-
-| Admin menu | Adding a dish |
-|---|---|
-| ![Admin menu](docs/images/admin.png) | ![Adding a dish](docs/images/add-dish.png) |
-
-| Visitor without a UPT account | Schedule |
-|---|---|
-| ![Visitor without a UPT account](docs/images/visitor.png) | ![Schedule](docs/images/schedule.png) |
-
-| Contact |
-|---|
-| ![Contact](docs/images/contact.png) |
+<table>
+  <tr>
+    <th width="50%">Login</th>
+    <th width="50%">Welcome page</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/login.png" alt="Login" width="100%"></td>
+    <td width="50%"><img src="docs/images/welcome.png" alt="Welcome page" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Daily menu</th>
+    <th width="50%">Standard menu</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/menu.png" alt="Daily menu" width="100%"></td>
+    <td width="50%"><img src="docs/images/standard-menu.png" alt="Standard menu" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Admin menu</th>
+    <th width="50%">Adding a dish</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/admin.png" alt="Admin menu" width="100%"></td>
+    <td width="50%"><img src="docs/images/add-dish.png" alt="Adding a dish" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Visitor without a UPT account</th>
+    <th width="50%">Schedule</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/visitor.png" alt="Visitor without a UPT account" width="100%"></td>
+    <td width="50%"><img src="docs/images/schedule.png" alt="Schedule" width="100%"></td>
+  </tr>
+  <tr>
+    <th colspan="2">Contact</th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/contact.png" alt="Contact" width="50%"></td>
+  </tr>
+</table>
 
 The dishes and prices are sample data. The food photos are free to use, from rawpixel, Flickr and Unsplash.
 
