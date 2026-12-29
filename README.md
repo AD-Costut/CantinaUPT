@@ -4,7 +4,7 @@ CantinaUPT is a web app for the canteen of Politehnica University of Timișoara.
 
 ![Reserving from the daily menu](docs/images/menu.png)
 
-This repository contains both parts of the project: the React website in the main folder and the C# API in `backend/`.
+This repository contains both parts of the project: the React website in the main folder and the C# API in `backend/`. The API was moved here from its original repository, **[CANTINA_UPT_API](https://github.com/AD-Costut/CANTINA_UPT_API)**.
 
 ## Features
 
