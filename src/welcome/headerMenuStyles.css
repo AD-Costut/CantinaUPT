@@ -87,3 +87,48 @@ header h2 {
   align-items: center;
   padding-top: 20px;
 }
+
+/* Keep the whole menu visible on narrow windows and phones */
+@media (max-width: 950px) {
+  #header-welcome {
+    min-height: 4.75rem;
+  }
+  #header-welcome h2 {
+    margin-left: 0;
+    padding-left: 16px;
+    margin-bottom: 0;
+    font-size: 30px;
+  }
+  #header-welcome .header-logo {
+    max-width: 55px;
+    padding-left: 12px;
+  }
+  #header-welcome .menu > div {
+    padding-right: 1rem !important;
+  }
+  #header-welcome .menu a {
+    width: auto;
+    height: auto;
+    padding: 8px 10px;
+    font-size: 19px;
+  }
+  #header-welcome .menu p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  #header-welcome {
+    flex-direction: column;
+  }
+  #header-welcome .cantina-link {
+    padding: 2px 0 0;
+  }
+  #header-welcome .menu > div {
+    padding-right: 0 !important;
+  }
+  #header-welcome .menu a {
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+}
