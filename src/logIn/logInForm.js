@@ -14,7 +14,8 @@ export const LogInForm = () => {
   const handleLogInrPassword = (e) => {
     setLogInPassword(e.target.value);
   };
-  const handleLogInSubmit = () => {
+  const handleLogInSubmit = (e) => {
+    e.preventDefault();
     setOneClickOnSubmit(true);
     fetch(
       `https://localhost:7239/api/Login?email=${logInEmail}&password=${logInPassword}`,
@@ -47,7 +48,7 @@ export const LogInForm = () => {
     <div className="box-login">
       <div className="logInStyles">
         <h2 className="log-in-title">Log In</h2>
-        <form>
+        <form onSubmit={handleLogInSubmit}>
           <div className="mb-3 input-holder-log-in">
             <label for="exampleInputEmail1" className="form-label">
               Email address
@@ -58,6 +59,7 @@ export const LogInForm = () => {
               id="exampleInputEmail1"
               aria-describedby="emailHelp"
               onChange={handleLogInEmail}
+              required
             />
           </div>
           <div className="mb-3 input-holder-log-in">
@@ -69,6 +71,7 @@ export const LogInForm = () => {
               className="form-control"
               id="exampleInputPassword1"
               onChange={handleLogInrPassword}
+              required
             />
           </div>
           <div className="mb-3 form-check">
@@ -88,7 +91,6 @@ export const LogInForm = () => {
             type="submit"
             disabled={oneClickOnSubmit}
             className="btn btn-primary"
-            onClick={handleLogInSubmit}
           >
             Submit
           </button>
