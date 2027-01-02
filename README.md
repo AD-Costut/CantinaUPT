@@ -1,33 +1,88 @@
-# CantinaUPT
+<div align="center">
 
-CantinaUPT is a web app for the canteen of Politehnica University of Timișoara. Students see the menu with prices and portions left, then reserve their food online. The canteen staff manage the menu from the same website.
+<img src="docs/images/banner.svg" alt="CantinaUPT: choose dishes from the canteen menu, press Rezervă and get a confirmation email" width="100%">
 
-![Reserving from the daily menu](docs/images/menu.png)
+<br>
 
-This repository contains both parts of the project: the React website in the main folder and the C# API in `backend/`. The API was moved here from its original repository, **[CANTINA_UPT_API](https://github.com/AD-Costut/CANTINA_UPT_API)**.
+![React](https://img.shields.io/badge/React-18-0AECAF?style=for-the-badge&logo=react&logoColor=white&labelColor=050560)
+![C#](https://img.shields.io/badge/C%23-ASP.NET%20Core%206-0AECAF?style=for-the-badge&logo=dotnet&logoColor=white&labelColor=050560)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Entity%20Framework-0AECAF?style=for-the-badge&labelColor=050560)
+![JWT](https://img.shields.io/badge/JWT-accounts-0AECAF?style=for-the-badge&logo=jsonwebtokens&logoColor=white&labelColor=050560)
+![Firebase](https://img.shields.io/badge/Firebase-Hosting-0AECAF?style=for-the-badge&logo=firebase&logoColor=white&labelColor=050560)
 
-**[Try the online demo](https://cantinaupt-4ef94.web.app/)**. It uses sample data. Log in as `student@student.upt.ro`, `admin@upt.ro` or `vizitator@example.com`, with any password.
+**[Try it online](https://cantinaupt-4ef94.web.app/)** · **[Three kinds of account](#three-kinds-of-account)** · **[How it works](#how-it-works)** · **[Run it locally](#run-it-locally)** · **[API](#api)**
 
-## Features
+</div>
 
-- **Two menus:** a daily menu and a standard menu, with a picture, description, price and stock for each dish.
-- **Online reservations:** choose the dishes and press **Rezervă!**. The stock goes down and a confirmation email lists the order and the total price.
-- **Two prices:** UPT accounts get the lower price. Other visitors see a price that is 20% higher and can't reserve.
-- **Menu management:** admins add, edit and delete dishes, and change their pictures.
-- **Schedule and contact:** opening hours, address and map.
+CantinaUPT is a web app for the canteen of Politehnica University of Timișoara. Students see what is on the menu today, with prices and portions left, and reserve their food before they arrive. The canteen staff manage the menu from the same website.
 
-## Who can do what
+## See it work
 
-| | UPT account | Other account | Admin |
-|---|---|---|---|
-| See both menus | Yes | Yes | Yes |
-| Price | UPT price | UPT price + 20% | Sees both |
-| Reserve food | Yes | No | No |
-| Manage the menu | No | No | Yes |
+<div align="center">
 
-A UPT account is one with an `upt.ro` email address, including subdomains such as `student.upt.ro`.
+<a href="https://cantinaupt-4ef94.web.app/"><img src="docs/images/demo.gif" alt="Choosing two dishes, reserving them, opening the standard menu, then adding a dish as an admin" width="800"></a>
+
+</div>
+
+**[Try the online demo](https://cantinaupt-4ef94.web.app/)** with any password and one of these emails:
+
+| Log in as | Email |
+|---|---|
+| Student | `student@student.upt.ro` |
+| Visitor | `vizitator@example.com` |
+| Admin | `admin@upt.ro` |
+
+The demo runs in your browser with sample data, so no real orders are placed and no emails are sent.
+
+## Three kinds of account
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<img src="docs/images/account-student.png" alt="A dish with the UPT price and a box to select it" width="100%">
+<h3>Student</h3>
+Has an <code>upt.ro</code> email address, including <code>student.upt.ro</code>.
+<br><br>
+<b>Price:</b> UPT price<br>
+<b>Can:</b> reserve food
+</td>
+<td width="33%" valign="top">
+<img src="docs/images/account-visitor.png" alt="The same dish with the higher visitor price" width="100%">
+<h3>Visitor</h3>
+Has any other email address.
+<br><br>
+<b>Price:</b> UPT price + 20%<br>
+<b>Can:</b> see both menus, but not reserve
+</td>
+<td width="33%" valign="top">
+<img src="docs/images/account-admin.png" alt="The same dish with an edit button" width="100%">
+<h3>Admin</h3>
+Works at the canteen.
+<br><br>
+<b>Price:</b> sees both<br>
+<b>Can:</b> add, edit and delete dishes
+</td>
+</tr>
+</table>
+
+There are two menus: one that changes **daily** and a **standard** one. Every dish has a picture, a description, a price and the number of portions left.
+
+## How it works
+
+<img src="docs/images/architecture.svg" alt="Students, visitors and admins use the React website. The website talks to the C# API. The API keeps users, dishes and stock in SQL Server and sends the order by email" width="100%">
+
+When a student presses **Rezervă!**:
+
+1. The website sends the chosen dishes and the student's token to the API.
+2. The API lowers the stock of each dish by one portion.
+3. It adds up the total, using the UPT price for `upt.ro` email addresses.
+4. It emails the student the order, the total price and the pickup time.
 
 ## Screenshots
+
+<details open>
+<summary><b>Show or hide the pictures</b></summary>
+<br>
 
 <table>
   <tr>
@@ -70,14 +125,9 @@ A UPT account is one with an `upt.ro` email address, including subdomains such a
   </tr>
 </table>
 
-The dishes and prices are sample data. The food photos are free to use, from rawpixel, Flickr and Unsplash.
+</details>
 
-## How a reservation works
-
-1. The website sends the IDs of the chosen dishes, together with the user's token.
-2. The API lowers the stock of each dish by one portion.
-3. It adds up the total, using the UPT price for `upt.ro` email addresses.
-4. It emails the user the order, the total price and the pickup time.
+The food photos are free to use, from rawpixel, Flickr and Unsplash.
 
 ## Built with
 
@@ -204,3 +254,5 @@ backend/                            C# API
         ├── StandardMenuController.cs  Standard menu
         └── OrderFoodMachine.cs     Reservations and emails
 ```
+
+The API was moved here from its original repository, **[CANTINA_UPT_API](https://github.com/AD-Costut/CANTINA_UPT_API)**.
