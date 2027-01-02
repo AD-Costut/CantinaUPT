@@ -20,7 +20,7 @@ CantinaUPT is a web app for the canteen of Politehnica University of Timișoara.
 
 <div align="center">
 
-<a href="https://cantinaupt-4ef94.web.app/"><img src="docs/images/demo.gif" alt="Choosing two dishes, reserving them, opening the standard menu, then adding a dish as an admin" width="800"></a>
+<a href="https://cantinaupt-4ef94.web.app/"><img src="docs/images/demo.gif" alt="Choosing two dishes, reserving them, getting the confirmation email, opening the standard menu, then adding a dish as an admin" width="800"></a>
 
 </div>
 
@@ -32,7 +32,7 @@ CantinaUPT is a web app for the canteen of Politehnica University of Timișoara.
 | Visitor | `vizitator@example.com` |
 | Admin | `admin@upt.ro` |
 
-The demo runs in your browser with sample data, so no real orders are placed and no emails are sent.
+The demo runs in your browser with sample data, so no real orders are placed and no emails are sent. The full app emails the confirmation shown in the clip.
 
 ## Three kinds of account
 
